@@ -49,7 +49,10 @@ h1,h2{font-family:var(--serif);font-weight:790}
 .modes button:hover{opacity:1}
 .modes button:before{content:"";height:5px;position:absolute;top:-1px;left:0;right:0;background:currentColor;transform:scaleX(0);transition:transform .26s}
 .modes button[aria-pressed=true]:before{transform:scaleX(1)}
-.modes i{font:15px var(--mono);opacity:.62;margin:0 1px}
+.mode-copy{display:grid;gap:6px;text-align:left;white-space:nowrap}
+.mode-copy strong{font:750 clamp(20px,1.6vw,26px)/1.2 var(--serif);letter-spacing:.025em}
+.mode-copy small{font:500 clamp(13px,1vw,16px)/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.modes i{font:1em var(--mono);opacity:.62;margin:0 1px}
 .modes svg{width:clamp(37px,3.35vw,56px);stroke-width:1.95}
 .down{border:1.4px solid;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
 .down svg{width:22px}
@@ -122,11 +125,11 @@ details a{text-decoration:underline}
  .copy h1 br{display:none}.copy p{font-size:16px}.play{font-size:14px;height:43px;gap:8px;margin-top:18px;padding:0 18px}
  .play span{font-size:11px;padding-left:11px}.stage{position:relative;inset:auto;flex:1;min-height:clamp(300px,85vw,480px);max-height:560px;width:100%;margin:10px 0 8px}
  .unit{height:91%;filter:drop-shadow(4px 9px 6px #510f005e) drop-shadow(10px 16px 12px #661b0075)}.unit0{height:85%}.unit1{transform:rotate(-8deg)}
- .bar{height:100px}.down{display:none}.modes{gap:0;justify-content:space-between;width:100%}.modes button{flex-direction:column;width:30%;font-size:14px;gap:6px}.modes button:before{height:4px}.modes i{font-size:12px;margin:0}.modes svg{width:35px}
+ .bar{height:122px}.down{display:none}.modes{gap:0;justify-content:space-between;width:100%}.modes button{flex-direction:column;width:30%;font-size:14px;gap:6px}.modes button:before{height:4px}.modes i{font-size:12px;margin:0}.modes svg{width:35px}.mode-copy{gap:4px;text-align:center}.mode-copy strong{font-size:18px}.mode-copy small{font-size:12px}
  .notes,.sample,.doc{display:flex;flex-direction:column;align-items:stretch;gap:30px}.index{margin:0;font-size:11px}.intro p{max-width:100%}.notes,.tint .wrap,.doc{padding-block:56px}.sample{margin-top:25px}.sample h2,h2{font-size:40px}.sample>div:nth-child(2){display:contents}.sample h2{order:-1;margin:0}.sample p{margin:0 0 -22px}.tapes{margin:12px auto 14px;width:91%}.tracks{margin:0}.shelf figcaption{font-size:12px}.shelf .meta{font-size:9px}.availability{align-items:start}.availability img{width:52px}.availability p{font-size:13px}
  footer .wrap{display:block;padding-block:32px}footer nav{display:flex;margin-top:18px}footer .wrap>div{justify-content:space-between}.doc-title{position:static}.doc-title p.fine{max-width:100%}summary{padding:18px 25px 18px 34px}summary span{top:17px;font-size:12px}summary:after{top:18px}details p{padding:0 0 22px;font-size:15px}
 }
-@media(max-width:365px){.mast nav{gap:13px;font-size:12px}.wordmark b{display:none}.copy h1{font-size:8.8vw}.modes button{font-size:13px}}
+@media(max-width:365px){.mast nav{gap:13px;font-size:12px}.wordmark b{display:none}.copy h1{font-size:8.8vw}.mode-copy small,.modes i{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .shelf{min-width:0;container-type:inline-size}
