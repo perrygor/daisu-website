@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 116" width="270" height="116" fill="#f7f3e9">
+  <defs>
+    <g id="reel">
+      <circle r="58"/>
+      <circle r="35" fill="#191814"/>
+      <g id="teeth"><rect x="-5.5" y="-38" width="11" height="14" rx="1.5"/><rect x="-5.5" y="24" width="11" height="14" rx="1.5"/></g>
+      <use href="#teeth" transform="rotate(60)"/><use href="#teeth" transform="rotate(120)"/>
+    </g>
+  </defs>
+  <path d="M58 107h154v9H58z"/>
+  <use href="#reel" x="58" y="58"/><use href="#reel" x="212" y="58"/>
+</svg>

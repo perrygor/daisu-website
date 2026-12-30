@@ -28,7 +28,8 @@ nav [aria-current]:before{content:"";position:absolute;top:50%;left:-14px;width:
 .copy{padding-left:2%;z-index:1}
 .meta{font:500 13px/1.45 var(--mono);letter-spacing:.1em}
 .label{gap:14px;font-size:clamp(12px,1.05vw,16px)}
-.label b{height:1.12em;width:2.9em;display:block;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 12%,transparent 12% 18%);margin-left:3px}
+.label b{height:1.12em;width:2.43em;display:block;transform:skewX(-13deg);background:linear-gradient(90deg,currentColor 25%,transparent 25% 37.5%,currentColor 37.5% 62.5%,transparent 62.5% 75%,currentColor 75%);margin-left:.13em}
+.doc .label b{color:var(--orange)}
 h1,h2{font-family:var(--serif);font-weight:790}
 .copy h1{font-size:clamp(76px,min(7.9vw,12svh),128px);line-height:1.19;letter-spacing:-.049em;margin:.28em 0 .27em -.04em;white-space:nowrap}
 .copy p{font:580 clamp(19px,1.65vw,28px)/1.55 var(--serif);letter-spacing:.025em}
@@ -88,7 +89,8 @@ h2{font-size:clamp(43px,4.65vw,80px);letter-spacing:-.035em;line-height:1.25;mar
 .availability img{border-radius:22%}
 .availability p,.doc-title p{font-size:14px;color:#55534d;margin-top:.4em}
 footer{background:var(--ink);color:var(--sheet)}
-footer .wrap{padding-block:42px}
+footer .reel-signature{display:grid;place-items:center;min-height:44px}
+footer .wrap{padding-block:36px}
 footer .wrap>div{gap:28px}
 footer .meta{font-size:11px;color:#cac5b8}
 footer nav{font-size:14px}
