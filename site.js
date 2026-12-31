@@ -61,7 +61,7 @@ function attachShelf(figure) {
     const node=document.createElement(tag);node.className=name;parent.appendChild(node);return node
   }
   const image=(name,parent=stage)=>{const i=element(name,parent,'img');i.alt='';i.draggable=false;return i}
-  const set=(i,name)=>{if(i.dataset.file!==name){i.src=root+name+'.webp';i.dataset.file=name}}
+  const set=(i,name)=>{if(i.dataset.file!==name){i.src=root+name+'.webp?v=138';i.dataset.file=name}}
   const slots=Array.from({length:7},()=>[image('case-front'),image('case-side')])
   const base=element('face'),tray=image('tray',base)
   const lid=element('face'),outer=image('outside',lid),inner=image('inside',lid)
@@ -356,7 +356,7 @@ function attachNotes(root){
        '<h4>'+t.headline+'</h4><p>'+t.story+'</p><div class="b-cue">'+phones+'<span>'+t.cue+'</span></div>'
     if(mode==='shop'){
       const desc=['挑一盘风格相近的磁带','听听 '+t.artist+' 的新作',t.album+' · '+catalog(i,2).length+' 首']
-      return '<div class="b-shop-heading"><h4 class="b-shop-title">唱片店推荐</h4><div class="b-by">'+t.title+' / '+t.artist+'</div></div><div class="b-choices">'+
+      return '<div class="b-shop-heading"><h4 class="b-shop-title">唱片店推荐</h4><div class="b-by">'+[t.title,t.artist].filter(Boolean).join(' / ')+'</div></div><div class="b-choices">'+
         choices.map((title,k)=>btn('pick'+k,'<i>'+num(k+1)+'</i>'+art(k===2?'record'+t.cover:'pick'+k)+'<span><b>'+title+'</b><small>'+desc[k]+'</small></span>'+arrow,'b-pick')).join('')+'</div>'
     }
     const h=history[i],fact=(label,value)=>'<div class="b-fact"><span>'+label+'</span><b class="'+(/[一-龥]/.test(value)?'han':'')+'">'+value+'</b></div>'
@@ -381,7 +381,7 @@ function attachNotes(root){
   }
   function drawTape(i){
     loaded=i
-    for(const img of tape.querySelectorAll('img'))img.src=(tracks[i].id<5?'assets/rack/':path)+'tape'+tracks[i].id+'.webp'
+    for(const img of tape.querySelectorAll('img'))img.src=(tracks[i].id<5?'assets/rack/':path)+'tape'+tracks[i].id+'.webp?v=138'
     spin()
   }
   function spin(){
@@ -552,7 +552,7 @@ function attachNotes(root){
     shop.innerHTML='<div class="b-shop-head"><span>'+choices[type]+'</span>'+btn('close',svg('M5 5l14 14M19 5L5 19'),'','返回唱片店推荐')+'</div>'+
       '<div class="b-browse">'+selection.map((idx,n)=>{
         const t=tracks[idx]
-        const src=(t.id<5?'assets/rack/':path)+'front'+t.id+'.webp'
+        const src=(t.id<5?'assets/rack/':path)+'front'+t.id+'.webp?v=138'
         return btn('case'+n,'<img src="'+src+'" draggable="false" alt="">','b-case-hit','选择 '+t.title)
       }).join('')+'</div>'+
       '<div class="b-choose">'+btn('left',back,'','上一盘')+'<div aria-live="polite"></div>'+btn('right',arrow,'','下一盘')+'</div>'+
@@ -574,7 +574,7 @@ function attachNotes(root){
       item.setAttribute('aria-pressed',offset===0)
     })
     const t=tracks[current()]
-    shop.querySelector('.b-choose div').innerHTML='<b>'+t.title+'</b><small>'+t.artist+' · '+num(cursor+1)+' / '+num(selection.length)+'</small>'
+    shop.querySelector('.b-choose div').innerHTML='<b class="'+(/[一-龥]/.test(t.title)?'han':'')+'">'+t.title+'</b><small>'+t.artist+' · '+num(cursor+1)+' / '+num(selection.length)+'</small>'
     shop.querySelector('[data-cmd=left]').disabled=cursor===0
     shop.querySelector('[data-cmd=right]').disabled=cursor===selection.length-1
   }
