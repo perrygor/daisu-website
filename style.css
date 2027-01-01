@@ -34,6 +34,7 @@ nav [aria-current]:before{content:"";position:absolute;top:50%;left:-14px;width:
 h1,h2{font-family:var(--serif);font-weight:var(--heading)}
 .copy h1{font-size:clamp(76px,min(7.9vw,12svh),128px);line-height:1.19;letter-spacing:-.070em;margin:.28em 0 .27em -.04em;white-space:nowrap}
 .copy p{font:var(--body) clamp(19px,1.65vw,28px)/1.55 var(--serif)}
+.copy .apple-music{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1;font-weight:800;letter-spacing:-.045em}
 .play{margin-top:clamp(32px,3vw,56px);background:var(--action);color:white;width:fit-content;height:58px;font-size:16px;font-weight:550;gap:12px;padding:0 25px;border-radius:6px;transition:transform .25s,background .25s}
 .play:hover{transform:translateY(-2px);background:#000}
 .play svg{fill:currentColor;stroke:none}
